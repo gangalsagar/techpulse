@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} - TechPulse{% endblock %}
+{% block content %}
+<div class="card" style="box-shadow: none;">
+    <div class="page-header" style="margin-bottom: 5px; padding-bottom: 10px;">
+        <h2 style="margin: 0;">{{ article.title }}</h2>
+    </div>
+
+    <div style="color: #4b5563; margin-bottom: 20px;">
+        <b>Related to:</b> <a href="{% url 'ai_tools:tool_detail' article.ai_tool.pk %}">{{ article.ai_tool.name }}</a>
+        <br>
+        <span style="color: #6b7280; font-style: italic;">Published on {{ article.published_date|date:"F j, Y, g:i a"
+            }}</span>
+    </div>
+
+    <fieldset>
+        <legend>Article Content</legend>
+        <div style="margin: 0; line-height: 1.8; color: #374151;">
+            {{ article.content|linebreaks }}
+        </div>
+    </fieldset>
+
+    {% if article.url %}
+    <div style="margin-top: 25px;">
+        <a href="{{ article.url }}" target="_blank" style="text-decoration: none;">
+            <button style="background-color: #2563eb;">Read Full Source Article</button>
+        </a>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 30px; border-top: 1px solid #e5e7eb; padding-top: 20px;">
+        <a href="{% url 'tech_news:news_list' %}" style="text-decoration: none;"><button>← Go Back</button></a>
+    </div>
+</div>
+{% endblock %}

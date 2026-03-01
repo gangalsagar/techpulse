@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Tech News - TechPulse{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Global Tech News</h2>
+    <form method="GET"
+        style="box-shadow: none; padding: 0; border: none; display: flex; gap: 10px; align-items: center;">
+        <input type="text" name="q" placeholder="Search news articles..." value="{{ query|default_if_none:'' }}"
+            style="width: auto;">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div>
+    {% for article in articles %}
+    <div class="card">
+        <h3><a href="{% url 'tech_news:news_detail' article.pk %}">{{ article.title }}</a></h3>
+        <div style="margin-bottom: 10px; color: #4b5563;">
+            <b>Related Tool:</b> {{ article.ai_tool.name }} &middot; <i>{{ article.published_date|date:"F j, Y" }}</i>
+        </div>
+        <p style="margin: 0; color: #374151;">{{ article.content|truncatewords:25 }}</p>
+    </div>
+    {% empty %}
+    <p>No news articles found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

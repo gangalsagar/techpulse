@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ tool.name }} - TechPulse{% endblock %}
+{% block content %}
+<div class="card" style="box-shadow: none;">
+    <div class="page-header" style="margin-bottom: 10px; padding-bottom: 10px;">
+        <h2 style="margin: 0;">{{ tool.name }}</h2>
+        <div style="color: #4b5563;">
+            {{ tool.category }}
+            {% if tool.is_trending %}<span style="color: #ef4444; margin-left: 10px; font-weight: 500;">🔥
+                Trending</span>{% endif %}
+        </div>
+    </div>
+
+    <div style="color: #6b7280; margin-bottom: 20px;">
+        Developed by {{ tool.company }}
+    </div>
+
+    <fieldset>
+        <legend>About this tool</legend>
+        <p style="margin: 0; line-height: 1.8;">
+            {{ tool.description|default:"No description available." }}
+        </p>
+    </fieldset>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'ai_tools:tool_list' %}" style="text-decoration: none;"><button>← Back to Tools</button></a>
+    </div>
+</div>
+
+<h3 style="margin-top: 50px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px;">Related News</h3>
+<div style="margin-top: 20px;">
+    {% for article in tool.news_articles.all %}
+    <div class="card">
+        <h4 style="margin-top: 0; margin-bottom: 5px;"><a href="{% url 'tech_news:news_detail' article.pk %}">{{
+                article.title }}</a></h4>
+        <div style="color: #6b7280; font-size: 0.9em;">{{ article.published_date|date:"F j, Y" }}</div>
+    </div>
+    {% empty %}
+    <p style="color: #6b7280;">No news articles found for this tool yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

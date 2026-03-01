@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPulse Portal{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}?v=1.1">
+</head>
+
+<body>
+
+    <div class="nav">
+        <h1>TechPulse</h1>
+        <ul>
+            <li><a href="{% url 'ai_tools:tool_list' %}">AI Tools</a></li>
+            <li><a href="{% url 'tech_news:news_list' %}">Tech News</a></li>
+            <li><a href="{% url 'ai_tools:tool_add' %}">Add New Tool</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+
+        <hr>
+        <div style="text-align: center;">
+            <small>&copy; 2026 TechPulse. A clean, modern portal.</small>
+        </div>
+    </div>
+
+</body>
+
+</html>

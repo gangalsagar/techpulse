@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Add New Tool - TechPulse{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto; box-shadow: none;">
+    <div class="page-header">
+        <h2 style="margin: 0;">Add an AI Tool</h2>
+    </div>
+
+    <form method="POST" style="box-shadow: none; padding: 0; border: none;">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px; color: #ef4444;">{{ form.non_field_errors }}</div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}"
+                    style="font-weight: 600; color: #374151; display: block; margin-bottom: 5px;">{{ field.label
+                    }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <div style="color: #6b7280; font-size: 0.85em; margin-top: 5px;">{{ field.help_text }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                <div style="color: #ef4444; font-size: 0.85em; margin-top: 5px;">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <div style="margin-top: 10px;">
+                <button type="submit"
+                    style="width: 100%; padding: 12px; font-size: 1.1em; background-color: #2563eb;">Submit
+                    Tool</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

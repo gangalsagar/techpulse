@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}AI Tools - TechPulse{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Explore AI Tools</h2>
+    <form method="GET"
+        style="box-shadow: none; padding: 0; border: none; display: flex; gap: 10px; align-items: center;">
+        <input type="text" name="q" placeholder="Search tools..." value="{{ request.GET.q|default_if_none:'' }}"
+            style="width: auto;">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div>
+    {% for tool in tools %}
+    <div class="card">
+        <h3><a href="{% url 'ai_tools:tool_detail' tool.pk %}">{{ tool.name }}</a></h3>
+        <div style="margin-bottom: 10px; color: #4b5563;">
+            {{ tool.category }} &middot; by {{ tool.company }}
+            {% if tool.is_trending %}<span style="color: #ef4444; margin-left: 10px; font-weight: 500;">🔥
+                Trending</span>{% endif %}
+        </div>
+        <p style="margin: 0; color: #374151;">{{ tool.description|truncatewords:20 }}</p>
+    </div>
+    {% empty %}
+    <p>No tools found matching your criteria.</p>
+    {% endfor %}
+</div>
+{% endblock %}
